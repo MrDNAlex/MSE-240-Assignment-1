@@ -1,11 +1,9 @@
-# SampleClass.py
+# Chemical.py
 #
-# Author: Oliver Schneider
-# Email: 
-# Student ID: 1234567890
+# Author: Alexandre Dufresne-Nappert
+# Email: a3dufres@uwaterloo.ca
+# Student ID: 20948586
 #
-# Source code for the SampleClass class.
-# You should rename this file with whatever class you are going to implement for your assignment.
 
 
 class SampleClass: #TODO: RENAME THE CLASS!
