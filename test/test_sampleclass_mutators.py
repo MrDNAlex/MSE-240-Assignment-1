@@ -9,7 +9,7 @@
 
 import unittest
 from test import SampleClassBaseTestCase
-from sampleclass.sampleclass import SampleClass
+from sampleclass.Chemical import SampleClass
 
 
 class TestSampleClassMutators(SampleClassBaseTestCase):

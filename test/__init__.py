@@ -1,5 +1,5 @@
 import unittest
-from sampleclass.sampleclass import SampleClass
+from sampleclass.Chemical import SampleClass
 
 
 class SampleClassBaseTestCase(unittest.TestCase):
