@@ -100,8 +100,7 @@ class Chemical:
 
         Returns the name of the Chemical
         """
-        #TODO: Stub - this should be implemented *after* your tests
-        return ""
+        return self._name
     
     def get_price(self) -> float:
         """get_price(self) -> float
