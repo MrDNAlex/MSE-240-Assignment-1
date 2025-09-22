@@ -49,7 +49,7 @@ class Chemical:
         pass
 
     def get_name(self) -> str:
-        """get_name(self)
+        """get_name(self) -> str
 
         Returns the name of the Chemical
         """
@@ -57,39 +57,60 @@ class Chemical:
         return ""
     
     def get_price(self) -> float:
-        """get_price(self)
+        """get_price(self) -> float
 
         Returns the purchase Price of the Chemical
         """
         #TODO: Stub - this should be implemented *after* your tests
         return -1.0
     
-    def get_is_liquid(self) -> bool:
-        """"""
+    def get_atoms(self) -> dict[str, int]:
+        """get_atoms(self) -> dict[str, int]
+
+        Returns the Dictionary of Atoms comprising the Chemical
+        """
         pass
     
-    def get_atoms(self) -> dict[str, int]:
-        """"""
+    def get_is_liquid(self) -> bool:
+        """get_is_liquid(self) -> bool
+
+        Returns the Chemicals state of matter if it's Liquid or Solid, True = Liquid, False = Solid
+        """
         pass
     
     def get_molecular_weight(self) -> float:
-        """"""
+        """get_molecular_weight(self) -> float
+
+        Returns the Molecular Weight of the Chemical in Grams / Mole
+        """
         pass
     
     def get_atom_number(self) -> int:
-        """"""
+        """get_atom_number(self) -> int
+
+        Returns the number of atoms composing the Chemicals Structure
+        """
         pass
     
     def get_unit(self) -> str:
-        """"""
+        """get_unit(self) -> str
+
+        Returns the Unit Type the Chemical is stored in, based on the Value of _is_liquid. If it's True, the unit is "L" (Liters), if False, the unit is "g" (Grams)
+        """
         pass
     
     def get_amount(self) -> float:
-        """"""
+        """get_amount(self) -> float
+
+        Returns the amount of Chemical that can be bought
+        """
         pass
     
     def get_unit_price(self) -> float:
-        """"""
+        """get_unit_price(self) -> float
+
+        Returns the Unit Price of the Chemical, this is the Price of the Chemical per Amount of Units
+        """
         pass
     
     def set_name(self, name : str):
@@ -115,18 +136,54 @@ class Chemical:
         pass
     
     def set_amount(self, new_amount : float):
-        """"""
+        """set_amount(self, new_amount : float)
+
+        Sets the new amount of the Chemical is listed as
+
+        Parameters :
+            new_amount (float) -> The new amount of the Chemical
+        """
         pass
     
     def set_is_liquid(self, is_liquid : bool):
-        """"""
+        """set_is_liquid(self, is_liquid : bool)
+
+        Sets if the Chemical is a Liquid or not, True = Liquid, False = Solid. This modifies the Unit of the amount being listed True = Liters (L), False = Grams (g)
+
+        Parameters :
+            is_liquid (bool) -> The new state of the _is_liquid variable, determines if the Chemical, True = Liquid, False = Solid. The Unit of amount is modified aswell True = Liters (L), False = Grams (g)
+            """
         pass
     
     def add_atom(self, element : str, amount : int):
-        """"""
+        """add_atoms(self, element : str, amount : int)
+
+        Adds Atoms of a certain Element to the Chemicals Structure, the element must be specified by it's Atomic Symbol and the number of Atoms to add as Integer
+
+        Parameters :
+            element (str) -> The element to add to the Chemical, must be specified as the atomic symbol 
+            amount (int) -> The number of Atoms to add of the specified element, must be positive and an integer
+
+        Valid Elements :
+            Oxygen = 'O'
+            Carbon = 'C'
+            Nitrogen = 'N'
+            Hydrogen = 'H'
+        """
         pass
     
     def remove_atom(self, element : str, amount : int):
-        """"""
+        """Removes Atoms of a certain element from the Chemical Structure
+
+        Parameters :
+            element (str) -> The element to add to the Chemical, must be specified as the atomic symbol 
+            amount (str) -> The number of Atoms to add of the specified element, must be positive, an integer and less than the current number
+
+        Valid Elements :
+            Oxygen = 'O'
+            Carbon = 'C'
+            Nitrogen = 'N'
+            Hydrogen = 'H'
+        """
         pass
     
