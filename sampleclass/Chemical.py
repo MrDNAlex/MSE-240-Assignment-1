@@ -11,7 +11,7 @@ class Chemical:
     Represents a Chemical on a store listing, has a name, price and other relevant info about the chemical to purchase
     """
 
-    def __init__(self, name : str, price : float, unit : str, amount : float, atoms : dict[str, int], is_liquid : bool = False):
+    def __init__(self, name : str, price : float, unit : str, amount : float, atoms : dict[str, int] = { "O" : 2 }, is_liquid : bool = False):
         """Creates a new instance of a Chemical for a listing on the Store
 
         Parameters:
@@ -19,9 +19,9 @@ class Chemical:
             price (float) -> The price of the listed Chemical
             unit (str) -> The unit of measurement for the amount of the Chemical listed, can be a denomination of Grams, Liters or Moles (Ex : mg, ug, mL, uL, L, mmol, mol, etc)
             amount (float) -> The amount of the unit of Chemical that is listed, is the value associated with the unit
-            atoms (dict[str, int]) -> The Atoms comprising the Chemical, stores the Chemicals Atomic Symbol as the key and the number of atoms as the value
             
         Optional Parameters :
+            atoms (dict[str, int]) = { "O" : 2} -> The Atoms comprising the Chemical, stores the Chemicals Atomic Symbol as the key and the number of atoms as the value, Default Value is a Chemical consisting of Oxygen
             is_liquid (bool) = False -> Indicates if the Chemical is a Liquid or Solid, True = Liquid, False = Solid, Default Value is False
 
         Default / Automatic Parameters :
