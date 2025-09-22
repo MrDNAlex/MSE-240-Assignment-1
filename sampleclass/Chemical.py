@@ -5,6 +5,8 @@
 # Student ID: 20948586
 #
 
+from collections.abc import Mapping
+
 class Chemical:
     """ Chemical
     
@@ -38,6 +40,41 @@ class Chemical:
             Nitrogen = 'N'
             Hydrogen = 'H'
         """
+        
+        # Type Checks
+        if (not isinstance(name, (str))):
+            raise ValueError("The name of the Chemical needs to be a String")
+        
+        if (not isinstance(price, (float, int))):
+            raise ValueError("The price of the Chemical needs to be a Float or Integer")
+        
+        if (not isinstance(amount, (float, int))):
+            raise ValueError("The amount of the Chemical needs to be a Float or Integer")
+        
+        if (not isinstance(atoms, Mapping)):
+            raise ValueError("The atoms of the Chemical needs to be a Dict[String, Integer]")
+        
+        for k, v in atoms.items():
+            if not isinstance(k, str):
+                raise TypeError("atoms keys must be strings (element symbols)")
+            if not isinstance(v, int):
+                raise TypeError("atoms values must be integers (counts)")
+            if v < 0:
+                raise ValueError("atom counts must be non-negative")
+        
+        if (not isinstance(is_liquid, (bool))):
+            raise ValueError("The is_liquid of the Chemical needs to be a Boolean")
+        
+        # Range Checks
+        if (price < 0):
+            raise ValueError("The price of the Chemical must be positive")
+        
+        if (amount < 0):
+            raise ValueError("The amount of the Chemical must be positive")
+        
+        
+        
+        
         
         self._name : str = name
         self._price : float = price
