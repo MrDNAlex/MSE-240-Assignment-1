@@ -114,7 +114,7 @@ class Chemical:
 
         Returns the Dictionary of Atoms comprising the Chemical
         """
-        pass
+        return self._atoms
     
     def get_is_liquid(self) -> bool:
         """get_is_liquid(self) -> bool
