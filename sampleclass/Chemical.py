@@ -41,6 +41,8 @@ class Chemical:
             Hydrogen = 'H'
         """
         
+       
+        
         # Type Checks
         if (not isinstance(name, (str))):
             raise ValueError("The name of the Chemical needs to be a String")
@@ -65,6 +67,9 @@ class Chemical:
         if (not isinstance(is_liquid, (bool))):
             raise ValueError("The is_liquid of the Chemical needs to be a Boolean")
         
+        # List of Valid Elements to use
+        valid_elements = ["c", "o", "h", "n"]
+        
         # Range Checks
         if (price < 0):
             raise ValueError("The price of the Chemical must be positive")
@@ -72,9 +77,9 @@ class Chemical:
         if (amount < 0):
             raise ValueError("The amount of the Chemical must be positive")
         
-        
-        
-        
+        for element in atoms.keys():
+            if (element.lower() not in valid_elements):
+                raise ValueError(f"The element {element} cannot be used in the Chemical class, it must be one of O, H, C, N")
         
         self._name : str = name
         self._price : float = price
