@@ -159,7 +159,7 @@ class Chemical:
 
         Returns the Unit Price of the Chemical, this is the Price of the Chemical per Amount of Units
         """
-        pass
+        return float(self.get_price())/float(self.get_amount())
     
     def set_name(self, name : str):
         """set_name(self, new_name : str)
