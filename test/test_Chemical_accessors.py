@@ -82,7 +82,7 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         Output :
             299.99 
         """
-        chemical = self._chemical_u3
+        chemical = self._chemical_u2
         self.assertAlmostEqual(50, chemical.get_price())
         
         chemical = self._chemical_u3

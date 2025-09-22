@@ -107,8 +107,7 @@ class Chemical:
 
         Returns the purchase Price of the Chemical
         """
-        #TODO: Stub - this should be implemented *after* your tests
-        return -1.0
+        return self._price
     
     def get_atoms(self) -> dict[str, int]:
         """get_atoms(self) -> dict[str, int]
