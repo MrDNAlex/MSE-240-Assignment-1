@@ -45,6 +45,18 @@ class Chemical:
             Nitrogen = 'N'
             Hydrogen = 'H'
         """
+        
+        self._name : str = name
+        self._price : float = price
+        self._amount : float = amount
+        self._atoms : dict[str, int] = atoms
+        self._is_liquid : bool = is_liquid
+        
+        # Implement
+        self._molecular_weight : float = 0
+        self._atom_number : int = 0
+        self._unit : str = ""
+        
         #TODO: Stub - this should be implemented *after* your tests
         pass
 
