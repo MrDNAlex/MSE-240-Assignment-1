@@ -63,7 +63,7 @@ class Chemical:
         Sets the new name of the Chemical
 
         Parameters :
-            new_name (str) -> The new name of the Chemical
+            new_name (str) -> The new name of the Chemical, must be a valid non-empty string
         """
         #TODO: Stub - this should be implemented *after* your tests
         pass
@@ -83,7 +83,7 @@ class Chemical:
         Sets the Price of the Chemical
 
         Parameters :
-            new_price (float) -> The new price of the Chemical
+            new_price (float) -> The new price of the Chemical, must be a positive number
         """
         #TODO: Stub - this should be implemented *after* your tests
         pass
