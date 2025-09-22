@@ -152,7 +152,7 @@ class Chemical:
 
         Returns the amount of Chemical that can be bought
         """
-        pass
+        return self._amount
     
     def get_unit_price(self) -> float:
         """get_unit_price(self) -> float
