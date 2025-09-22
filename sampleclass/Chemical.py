@@ -142,8 +142,11 @@ class Chemical:
 
         Returns the Unit Type the Chemical is stored in, based on the Value of _is_liquid. If it's True, the unit is "L" (Liters), if False, the unit is "g" (Grams)
         """
-        pass
-    
+        if (self._is_liquid):
+            return "L"
+        else:
+            return "g"
+        
     def get_amount(self) -> float:
         """get_amount(self) -> float
 
