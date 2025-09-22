@@ -135,8 +135,13 @@ class Chemical:
 
         Returns the number of atoms composing the Chemicals Structure
         """
-        pass
-    
+        atom_count = 0
+        
+        for element in self._atoms.keys():
+            atom_count += self._atoms[element]
+        
+        return atom_count
+        
     def get_unit(self) -> str:
         """get_unit(self) -> str
 

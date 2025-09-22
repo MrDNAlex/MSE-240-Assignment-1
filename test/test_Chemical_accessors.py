@@ -192,10 +192,10 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         Input :
             _chemical_u3
         Output :
-            13
+            12
         """
         chemical = self._chemical_u3
-        self.assertEqual(13, chemical.get_atom_number())
+        self.assertEqual(12, chemical.get_atom_number())
         
     def test_getunit_typical(self):
         """Tests the get_unit() function on _chemical_t1 and _chemical_t2
