@@ -230,3 +230,139 @@ class TestSampleClassConstructor(ChemicalBaseTestCase):
         self.assertEqual(3, chemical.get_atom_number())
         self.assertEqual("L", chemical.get_unit())
         self.assertAlmostEqual(10, chemical.get_unit_price())
+        
+    def test_constructor_error1_invalid_element(self):
+        """Tests the if an error is thrown for Invalid Elements
+        
+        Input :
+            Name : "Water"
+            Price : 15.00
+            Amount : 1
+            Atoms : { 'H' : 2, 'O' : 1, 'Cl' : 1 }
+            Is_Liquid : True
+            
+        Output : 
+            Success
+        """
+        
+        with self.assertRaises(ValueError):
+            Chemical("Water", 15.00, 1, { 'H' : 2, 'O' : 1, 'Cl' : 1 }, True)
+            
+    def test_constructor_error2_str_price(self):
+        """Tests the if an error is thrown for String Prices
+        
+        Input :
+            Name : "Water"
+            Price : "15.00"
+            Amount : 1
+            Atoms : { 'H' : 2, 'O' : 1}
+            Is_Liquid : True
+            
+        Output : 
+            Success
+        """
+        
+        with self.assertRaises(ValueError):
+            Chemical("Water", "15.00", 1, { 'H' : 2, 'O' : 1 }, True)
+            
+    def test_constructor_error3_str_amount(self):
+        """Tests the if an error is thrown for String Amounts
+        
+        Input :
+            Name : "Water"
+            Price : 15.00
+            Amount : "1"
+            Atoms : { 'H' : 2, 'O' : 1}
+            Is_Liquid : True
+            
+        Output : 
+            Success
+        """
+        
+        with self.assertRaises(ValueError):
+            Chemical("Water", 15.00, "1", { 'H' : 2, 'O' : 1 }, True)
+            
+    def test_constructor_error4_neg_price(self):
+        """Tests the if an error is thrown for Negative Prices
+        
+        Input :
+            Name : "Water"
+            Price : -15.00
+            Amount : 1
+            Atoms : { 'H' : 2, 'O' : 1}
+            Is_Liquid : True
+            
+        Output : 
+            Success
+        """
+        
+        with self.assertRaises(ValueError):
+            Chemical("Water", -15.00, 1, { 'H' : 2, 'O' : 1 }, True)
+            
+    def test_constructor_error5_neg_amount(self):
+        """Tests the if an error is thrown for Negative amount
+        
+        Input :
+            Name : "Water"
+            Price : 15.00
+            Amount : -1
+            Atoms : { 'H' : 2, 'O' : 1}
+            Is_Liquid : True
+            
+        Output : 
+            Success
+        """
+        
+        with self.assertRaises(ValueError):
+            Chemical("Water", 15.00, -1, { 'H' : 2, 'O' : 1 }, True)
+            
+    def test_constructor_error6_str_is_liquid(self):
+        """Tests the if an error is thrown for String is_liquid
+        
+        Input :
+            Name : "Water"
+            Price : 15.00
+            Amount : 1
+            Atoms : { 'H' : 2, 'O' : 1}
+            Is_Liquid : "True"
+            
+        Output : 
+            Success
+        """
+        
+        with self.assertRaises(ValueError):
+            Chemical("Water", 15.00, 1, { 'H' : 2, 'O' : 1 }, "True")
+            
+    def test_constructor_error7_list_atoms(self):
+        """Tests the if a ValueError is thrown if atoms is a list
+        
+        Input :
+            Name : "Water"
+            Price : 15.00
+            Amount : 1
+            Atoms : [1, 2]
+            Is_Liquid : True
+            
+        Output : 
+            Success
+        """
+        
+        with self.assertRaises(ValueError):
+            Chemical("Water", 15.00, 1, [1 , 2], True)
+            
+    def test_constructor_error8_non_string_name(self):
+        """Tests the if a ValueError is thrown if the name is not a string
+                
+        Input :
+            Name : 12345
+            Price : 15.00
+            Amount : 1
+            Atoms : { 'H' : 2, 'O' : 1}
+            Is_Liquid : "True"
+            
+        Output : 
+            Success
+        """
+        
+        with self.assertRaises(ValueError):
+            Chemical(12345, 15.00, 1, { 'H' : 2, 'O' : 1 }, True)
