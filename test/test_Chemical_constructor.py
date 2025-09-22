@@ -9,7 +9,7 @@
 
 import unittest
 from test import SampleClassBaseTestCase
-from sampleclass.Chemical import SampleClass
+from sampleclass.Chemical import Chemical
 
 
 class TestSampleClassConstructor(SampleClassBaseTestCase):
