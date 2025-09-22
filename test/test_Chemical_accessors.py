@@ -1,10 +1,10 @@
 # test_sampleclass_accessors
 #
-# Author: Oliver Schneider
-# Email: 
-# Student ID: 1234567890
+# Author: Alexandre Dufresne-Nappert
+# Email: a3dufres@uwaterloo.ca
+# Student ID: 20948586
 #
-# these are the unit tests for SampleClass
+# Unit tests for the Accessor Methods / Functions of the Chemical Class
 
 
 import unittest
