@@ -56,18 +56,6 @@ class Chemical:
         #TODO: Stub - this should be implemented *after* your tests
         return ""
     
-
-    def set_name(self, name : str):
-        """set_name(self, new_name : str)
-
-        Sets the new name of the Chemical
-
-        Parameters :
-            new_name (str) -> The new name of the Chemical, must be a valid non-empty string
-        """
-        #TODO: Stub - this should be implemented *after* your tests
-        pass
-    
     def get_price(self) -> float:
         """get_price(self)
 
@@ -75,18 +63,6 @@ class Chemical:
         """
         #TODO: Stub - this should be implemented *after* your tests
         return -1.0
-    
-
-    def set_price(self, price : float):
-        """set_price(self, new_price : float)
-
-        Sets the Price of the Chemical
-
-        Parameters :
-            new_price (float) -> The new price of the Chemical, must be a positive number
-        """
-        #TODO: Stub - this should be implemented *after* your tests
-        pass
     
     def get_is_liquid(self) -> bool:
         """"""
@@ -114,6 +90,28 @@ class Chemical:
     
     def get_unit_price(self) -> float:
         """"""
+        pass
+    
+    def set_name(self, name : str):
+        """set_name(self, new_name : str)
+
+        Sets the new name of the Chemical
+
+        Parameters :
+            new_name (str) -> The new name of the Chemical, must be a valid non-empty string
+        """
+        #TODO: Stub - this should be implemented *after* your tests
+        pass
+    
+    def set_price(self, price : float):
+        """set_price(self, new_price : float)
+
+        Sets the Price of the Chemical
+
+        Parameters :
+            new_price (float) -> The new price of the Chemical, must be a positive number
+        """
+        #TODO: Stub - this should be implemented *after* your tests
         pass
     
     def set_amount(self, new_amount : float):
