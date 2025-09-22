@@ -6,13 +6,20 @@
 #
 # Unit tests for the Chemical Classes Constructor
 
-
 import unittest
 from test import SampleClassBaseTestCase
 from sampleclass.Chemical import Chemical
 
-
 class TestSampleClassConstructor(SampleClassBaseTestCase):
+
+
+
+
+
+
+
+
+
 
     #TODO: comment
     def test_constructor_typical1(self):

@@ -6,15 +6,12 @@
 #
 # Unit tests for the Mutator Methods / Functions of the Chemical Class
 
-
 import unittest
-from test import SampleClassBaseTestCase
+from test import ChemicalBaseTestCase
 from sampleclass.Chemical import Chemical
 
+class TestSampleClassMutators(ChemicalBaseTestCase):
 
-class TestSampleClassMutators(SampleClassBaseTestCase):
-
-   
     #TODO: comment
     def test_setname_typical1(self):
         sc = self._sc_typical1

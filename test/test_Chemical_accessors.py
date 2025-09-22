@@ -6,13 +6,11 @@
 #
 # Unit tests for the Accessor Methods / Functions of the Chemical Class
 
-
 import unittest
-from test import SampleClassBaseTestCase
+from test import ChemicalBaseTestCase
 from sampleclass.Chemical import Chemical
 
-
-class TestSampleClassAccessors(SampleClassBaseTestCase):
+class TestSampleClassAccessors(ChemicalBaseTestCase):
 
     #TODO: comment
     def test_getname_typical1(self):
