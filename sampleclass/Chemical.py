@@ -121,7 +121,7 @@ class Chemical:
 
         Returns the Chemicals state of matter if it's Liquid or Solid, True = Liquid, False = Solid
         """
-        pass
+        return self._is_liquid
     
     def get_molecular_weight(self) -> float:
         """get_molecular_weight(self) -> float
