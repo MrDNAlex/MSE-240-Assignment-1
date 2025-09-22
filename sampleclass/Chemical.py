@@ -88,3 +88,47 @@ class Chemical:
         #TODO: Stub - this should be implemented *after* your tests
         pass
     
+    def get_is_liquid(self) -> bool:
+        """"""
+        pass
+    
+    def get_atoms(self) -> dict[str, int]:
+        """"""
+        pass
+    
+    def get_molecular_weight(self) -> float:
+        """"""
+        pass
+    
+    def get_atom_number(self) -> int:
+        """"""
+        pass
+    
+    def get_unit(self) -> str:
+        """"""
+        pass
+    
+    def get_amount(self) -> float:
+        """"""
+        pass
+    
+    def get_unit_price(self) -> float:
+        """"""
+        pass
+    
+    def set_amount(self, new_amount : float):
+        """"""
+        pass
+    
+    def set_is_liquid(self, is_liquid : bool):
+        """"""
+        pass
+    
+    def add_atom(self, element : str, amount : int):
+        """"""
+        pass
+    
+    def remove_atom(self, element : str, amount : int):
+        """"""
+        pass
+    
