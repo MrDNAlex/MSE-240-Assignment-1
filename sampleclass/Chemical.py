@@ -128,7 +128,13 @@ class Chemical:
 
         Returns the Molecular Weight of the Chemical in Grams / Mole
         """
-        pass
+        molecular_weights : dict[str, float] = { 'o' : 16.00, 'h' : 1.01, 'c' : 12.01, 'n' : 14.01 }
+        mw : float = 0.0
+        
+        for element in self._atoms.keys():
+            mw += molecular_weights[element.lower()] * self._atoms[element]
+        
+        return mw
     
     def get_atom_number(self) -> int:
         """get_atom_number(self) -> int
