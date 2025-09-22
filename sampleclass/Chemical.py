@@ -28,16 +28,9 @@ class Chemical:
             _atom_number (int) -> The number of atoms present in the Chemical, this is the sum of all atoms present in the _atoms dictionary
             _unit (str) -> The unit of measurement for the amount of the Chemical listed, can be in Grams (g) or Liters (L) is determined by _is_liquid
 
-        Valid Unit Denominations :
-            m = milli
-            u = micro
-            n = nano
-            k = kilo
-
         Valid Unit Types :
             g = Gram
             L = Liter
-            mol = Moles
 
         Valid Elements :
             Oxygen = 'O'
