@@ -174,7 +174,7 @@ class TestSampleClassConstructor(ChemicalBaseTestCase):
         
         Input :
             Name : "Alanine"
-            Price : 300.00
+            Price : 299.99
             Amount : 500
             Atoms : { 'C' : 3, 'H' : 6, 'O' : 2, 'N' : 1 }
             Is_Liquid : False
@@ -190,7 +190,7 @@ class TestSampleClassConstructor(ChemicalBaseTestCase):
         
         # Check that Values are Equivalent to Expected
         self.assertEqual("Styrene" , chemical.get_name())
-        self.assertAlmostEqual(300.00 , chemical.get_price())
+        self.assertAlmostEqual(299.99 , chemical.get_price())
         self.assertAlmostEqual(500, chemical.get_amount())
         self.assertDictEqual({ 'C' : 3, 'H' : 6, 'O' : 2, 'N' : 1 }, chemical.get_atoms())
         self.assertFalse(chemical.get_is_liquid())
@@ -198,7 +198,7 @@ class TestSampleClassConstructor(ChemicalBaseTestCase):
         # Test Backcalculated values
         self.assertEqual(13, chemical.get_atom_number())
         self.assertEqual("g", chemical.get_unit())
-        self.assertAlmostEqual(0.6, chemical.get_unit_price())
+        self.assertAlmostEqual(0.59998, chemical.get_unit_price())
         
     def test_constructor_unusual4(self):
         """Tests the Unusual 4 Instance of the Chemical Class from the SetUp Function
@@ -231,6 +231,37 @@ class TestSampleClassConstructor(ChemicalBaseTestCase):
         self.assertEqual("L", chemical.get_unit())
         self.assertAlmostEqual(10, chemical.get_unit_price())
         
+    def test_constructor_unusual2(self):
+        """Tests the Unusual 5 Instance of the Chemical Class from the SetUp Function
+        
+        Input :
+            Name : "styrene"
+            Price : 50 (int)
+            Amount : 100
+            Atoms : { 'C' : 8, 'H' : 8 }
+            Is_Liquid : False
+            
+        Output : 
+            Success
+        """
+        
+        chemical = self._chemical_u5
+        
+        # Check if Successfully Built
+        self.assertIsNotNone(chemical)
+        
+        # Check that Values are Equivalent to Expected
+        self.assertEqual("styrene" , chemical.get_name())
+        self.assertEqual(50 , chemical.get_price())
+        self.assertAlmostEqual(100, chemical.get_amount())
+        self.assertDictEqual({ 'C' : 8, 'H' : 8 }, chemical.get_atoms())
+        self.assertFalse(chemical.get_is_liquid())
+        
+        # Test Backcalculated values
+        self.assertEqual(16, chemical.get_atom_number())
+        self.assertEqual("g", chemical.get_unit())
+        self.assertAlmostEqual(1.00, chemical.get_unit_price())    
+    
     def test_constructor_error1_invalid_element(self):
         """Tests the if an error is thrown for Invalid Elements
         

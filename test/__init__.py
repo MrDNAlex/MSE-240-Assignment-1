@@ -28,7 +28,10 @@ class ChemicalBaseTestCase(unittest.TestCase):
         self._chemical_u2 = Chemical("Styrene", 50, 100, { 'C': 8, 'H' : 8}, False)
         
         # Use All Elements allowed
-        self._chemical_u3 = Chemical("Alanine", 300.00 , 500, {  'C' : 3, 'H' : 6, 'O' : 2, 'N' : 1 }, False)
+        self._chemical_u3 = Chemical("Alanine", 299.99 , 500, {  'C' : 3, 'H' : 6, 'O' : 2, 'N' : 1 }, False)
         
         # Use Float Amount
         self._chemical_u4 = Chemical("Water", 15.00, 1.5 , { 'H': 2, 'O' : 1}, True)
+        
+        # Use lowercase Name
+        self._chemical_u5 = Chemical("styrene", 50.00, 100, { 'C': 8, 'H' : 8})
