@@ -43,7 +43,6 @@ class TestSampleClassConstructor(ChemicalBaseTestCase):
         self.assertEqual("L", chemical.get_unit())
         self.assertAlmostEqual(10.00, chemical.get_unit_price())
         
-        
     def test_constructor_typical2(self):
         """Tests the Typical 2 Instance of the Chemical Class from the SetUp Function
         
@@ -167,7 +166,6 @@ class TestSampleClassConstructor(ChemicalBaseTestCase):
         self.assertEqual(16, chemical.get_atom_number())
         self.assertEqual("g", chemical.get_unit())
         self.assertAlmostEqual(0.5, chemical.get_unit_price())
-
 
     def test_constructor_unusual3(self):
         """Tests the Unusual 3 Instance of the Chemical Class from the SetUp Function
