@@ -68,7 +68,7 @@ class Chemical:
             raise ValueError("The is_liquid of the Chemical needs to be a Boolean")
         
         # List of Valid Elements to use
-        valid_elements = ["c", "o", "h", "n"]
+        valid_elements = ["C", "O", "H", "N"]
         
         # Range Checks
         if (price < 0):
@@ -78,7 +78,7 @@ class Chemical:
             raise ValueError("The amount of the Chemical must be positive")
         
         for element in atoms.keys():
-            if (element.lower() not in valid_elements):
+            if (element.upper() not in valid_elements):
                 raise ValueError(f"The element {element} cannot be used in the Chemical class, it must be one of O, H, C, N")
         
         self._name : str = name
@@ -128,11 +128,11 @@ class Chemical:
 
         Returns the Molecular Weight of the Chemical in Grams / Mole
         """
-        molecular_weights : dict[str, float] = { 'o' : 16.00, 'h' : 1.01, 'c' : 12.01, 'n' : 14.01 }
+        molecular_weights : dict[str, float] = { 'O' : 16.00, 'H' : 1.01, 'C' : 12.01, 'N' : 14.01 }
         mw : float = 0.0
         
         for element in self._atoms.keys():
-            mw += molecular_weights[element.lower()] * self._atoms[element]
+            mw += molecular_weights[element] * self._atoms[element]
         
         return mw
     
@@ -252,7 +252,27 @@ class Chemical:
             Nitrogen = 'N'
             Hydrogen = 'H'
         """
-        pass
+        
+        if (not isinstance(element, str)):
+            raise TypeError("The Element must be a String")
+        
+        if (not isinstance(amount, int)):
+            raise TypeError("The Amount must be a Integer")
+        
+        valid_elements = ["C", "O", "H", "N"]
+        
+        if (element.upper() not in valid_elements):
+            raise ValueError(f"The element {element} cannot be used in the Chemical class, it must be one of O, H, C, N")
+        
+        if (amount <= 0):
+            raise ValueError("The Amount being added must be positive")
+        
+        element = element.upper()
+        
+        if (element in self._atoms):
+            self._atoms[element] += amount
+        else:
+            self._atoms[element] = amount
     
     def remove_atoms(self, element : str, amount : int):
         """Removes Atoms of a certain element from the Chemical Structure
