@@ -285,15 +285,15 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
         chemical = self._chemical_t1
         chemical.add_atoms('H', 1)
         self.assertEqual(4, chemical.get_atom_number())
-        self.assertDictEqual({ 'H' : 3, 'O' : 1}, chemical.add_atoms)
+        self.assertDictEqual({ 'H' : 3, 'O' : 1}, chemical.get_atoms())
         
         chemical = self._chemical_t2
         chemical.add_atoms('O', 1)
         self.assertEqual(4, chemical.get_atom_number())
-        self.assertDictEqual({ 'H' : 2, 'O' : 2}, chemical.add_atoms)
+        self.assertDictEqual({ 'H' : 2, 'O' : 2}, chemical.get_atoms())
         
-    def test_setamount_unusual(self):
-        """Tests the Unusual cases of set_amount() on _chemical_t1 and _chemical_t2
+    def test_addatoms_unusual(self):
+        """Tests the Unusual cases of add_atoms() on _chemical_t1 and _chemical_t2
         
         Input :
             _chemical_t1
@@ -314,19 +314,19 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
         chemical = self._chemical_t1
         chemical.add_atoms('C', 1)
         self.assertEqual(4, chemical.get_atom_number())
-        self.assertDictEqual({ 'H' : 2, 'O' : 1, 'C' : 1}, chemical.add_atoms)
+        self.assertDictEqual({ 'H' : 2, 'O' : 1, 'C' : 1}, chemical.get_atoms())
         
         chemical = self._chemical_t2
         chemical.add_atoms('c', 1)
         self.assertEqual(4, chemical.get_atom_number())
-        self.assertDictEqual({ 'H' : 2, 'O' : 1, 'C' : 1}, chemical.add_atoms)
+        self.assertDictEqual({ 'H' : 2, 'O' : 1, 'C' : 1}, chemical.get_atoms())
         
-    def test_setamount_error(self):
-        """Tests the Error cases of set_amount() on _chemical_t1
+    def test_addatoms_error(self):
+        """Tests the Error cases of add_atoms() on _chemical_t1
         
         Input :
             _chemical_t1
-            element = 122
+            element = 123
             amount = 1
         Output :
             TypeError
@@ -363,7 +363,7 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
         chemical = self._chemical_t1
         
         with self.assertRaises(TypeError):
-            chemical.add_atoms(122, 1)
+            chemical.add_atoms(123, 1)
             
         with self.assertRaises(TypeError):
             chemical.add_atoms('O', "1")
@@ -376,3 +376,124 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
             
         with self.assertRaises(ValueError):
             chemical.add_atoms('O', 0)
+            
+    def test_removeatoms_typical(self):
+        """Tests the Typical cases of remove_atoms() on _chemical_t1
+        
+        Input :
+            _chemical_t1
+            element = 'H'
+            amount = 1
+        Output :
+            atoms = { 'H' : 1, 'O' : 1}
+            atom_number = 2
+        """    
+        chemical = self._chemical_t1
+        chemical.remove_atoms('H', 1)
+        self.assertEqual(2, chemical.get_atom_number())
+        self.assertDictEqual({ 'H' : 1, 'O' : 1}, chemical.get_atoms())
+        
+    def test_removeatoms_unusual(self):
+        """Tests the Unusual cases of remove_atoms() on _chemical_t1 and _chemical_t2
+        
+        Input :
+            _chemical_t1
+            element = 'O'
+            amount = 1
+        Output :
+            atoms = { 'H' : 2 }
+            atom_number = 2
+            
+        Input :
+            _chemical_t2
+            element = 'o'
+            amount = 1
+        Output :
+            atoms = { 'H' : 2 }
+            atom_number = 2
+        """
+        chemical = self._chemical_t1
+        chemical.add_atoms('O', 1)
+        self.assertEqual(2, chemical.get_atom_number())
+        self.assertDictEqual({ 'H' : 2 }, chemical.get_atoms())
+        
+        chemical = self._chemical_t2
+        chemical.add_atoms('o', 1)
+        self.assertEqual(2, chemical.get_atom_number())
+        self.assertDictEqual({ 'H' : 2 }, chemical.get_atoms())
+        
+    def test_removeatoms_error(self):
+        """Tests the Error cases of remove_atoms() on _chemical_t1
+        
+        Input :
+            _chemical_t1
+            element = 123
+            amount = 1
+        Output :
+            TypeError
+            
+        Input :
+            _chemical_t1
+            element = 'C'
+            amount = "1"
+        Output :
+            TypeError
+            
+        Input :
+            _chemical_t1
+            element = 'Cl'
+            amount = 1
+        Output :
+            ValueError
+            
+        Input :
+            _chemical_t1
+            element = 'C'
+            amount = 1
+        Output :
+            ValueError
+            
+        Input :
+            _chemical_t1
+            element = 'O'
+            amount = -1
+        Output :
+            ValueError
+            
+        Input :
+            _chemical_t1
+            element = 'O'
+            amount = 0
+        Output :
+            ValueError
+            
+        Input :
+            _chemical_t1
+            element = 'O'
+            amount = 2
+        Output :
+            ValueError
+        """
+        
+        chemical = self._chemical_t1
+        
+        with self.assertRaises(TypeError):
+            chemical.remove_atoms(123, 1)
+            
+        with self.assertRaises(TypeError):
+            chemical.remove_atoms('C', "1")
+        
+        with self.assertRaises(ValueError):
+            chemical.remove_atoms('Cl', 1)
+            
+        with self.assertRaises(ValueError):
+            chemical.remove_atoms('C', 1)
+            
+        with self.assertRaises(ValueError):
+            chemical.remove_atoms('O', -1)
+            
+        with self.assertRaises(ValueError):
+            chemical.remove_atoms('O', 0)
+        
+        with self.assertRaises(ValueError):
+            chemical.remove_atoms('O', 2)
