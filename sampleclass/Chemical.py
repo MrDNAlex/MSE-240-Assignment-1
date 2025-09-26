@@ -25,11 +25,6 @@ class Chemical:
         Optional Parameters :
             is_liquid (bool) = False -> Indicates if the Chemical is a Liquid or Solid, True = Liquid, False = Solid, This determines the Unit of the Amount being listed, True = Liter (L), False = Gram (g),  Default Value is False
 
-        Default / Automatic Parameters :
-            _molecular_weight (float) -> The Molecular Weight of the Chemical in grams / mole, calculated from the _atoms dictionary
-            _atom_number (int) -> The number of atoms present in the Chemical, this is the sum of all atoms present in the _atoms dictionary
-            _unit (str) -> The unit of measurement for the amount of the Chemical listed, can be in Grams (g) or Liters (L) is determined by _is_liquid
-
         Valid Unit Types :
             g = Gram
             L = Liter
@@ -40,8 +35,6 @@ class Chemical:
             Nitrogen = 'N'
             Hydrogen = 'H'
         """
-        
-       
         
         # Type Checks
         if (not isinstance(name, (str))):
@@ -86,14 +79,6 @@ class Chemical:
         self._amount : float = amount
         self._atoms : dict[str, int] = atoms
         self._is_liquid : bool = is_liquid
-        
-        # Implement
-        self._molecular_weight : float = 0
-        self._atom_number : int = 0
-        self._unit : str = ""
-        
-        #TODO: Stub - this should be implemented *after* your tests
-        pass
 
     def get_name(self) -> str:
         """get_name(self) -> str
