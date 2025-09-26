@@ -223,3 +223,42 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
             
         with self.assertRaises(ValueError):
             chemical.set_amount(-1)
+
+    def test_setisliquid_typical(self):
+        """Tests the Typical cases of set_is_liquid() on _chemical_t1
+        
+        Input :
+            _chemical_t1
+            is_liquid = False
+        Output :
+            is_liquid = False
+            
+        Input :
+            _chemical_t1
+            is_liquid = True
+        Output :
+            is_liquid = True
+        """
+        
+        chemical = self._chemical_t1
+        chemical.set_is_liquid(False)
+        self.assertFalse(chemical.get_is_liquid())
+        
+        chemical = self._chemical_t1
+        chemical.set_is_liquid(True)
+        self.assertTrue(chemical.get_is_liquid())
+    
+    def test_setisliquid_error(self):
+        """Tests the Error cases of set_is_liquid() on _chemical_t1
+        
+        Input :
+            _chemical_t1
+            is_liquid = "True"
+        Output :
+            TypeError
+        """
+        
+        chemical = self._chemical_t1
+        
+        with self.assertRaises(TypeError):
+            chemical.set_is_liquid("True")
