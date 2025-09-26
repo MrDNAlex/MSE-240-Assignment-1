@@ -14,7 +14,7 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
 
 
     def test_setname_typical(self):
-        """Tests the set_name() function on _chemical_t1 and _chemical_t3
+        """Tests the Typical cases of set_name() on _chemical_t1 and _chemical_t3
         
         Input :
             _chemical_t1
@@ -24,7 +24,7 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
             
         Input :
             _chemical_t3
-            new_name = "Poly-Styrene
+            new_name = "Poly-Styrene"
         Output :
             name = "Poly-Styrene"
         """
@@ -38,7 +38,7 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
         self.assertEqual("Poly-Styrene", chemical.get_name())
         
     def test_setname_unusual(self):
-        """Tests the set_name() function on _chemical_u1 Instances
+        """Tests the Unusual cases of set_name() on _chemical_u1 Instances
         
         Input :
             _chemical_u1
@@ -51,7 +51,7 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
         self.assertEqual("styrene", chemical.get_name())
         
     def test_setname_error(self):
-        """Tests the set_name() function on _chemical_t1
+        """Tests the Error cases of set_name() on _chemical_t1
         
         Input :
             _chemical_t1
@@ -84,20 +84,82 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
             chemical.set_name(" ")
 
 
-    #TODO: comment
-    def test_setname_typical1(self):
-        sc = self._sc_typical1
-        self.assertEqual(sc.get_name(), "name")
-        sc.set_name("new name")
-        self.assertEqual(sc.get_name(), "new name")
-
-
-    #TODO: comment
-    def test_setprice_typical1(self):
-        sc = self._sc_typical1
-        self.assertAlmostEqual(sc.get_price(), 1)
-        sc.set_price(9.99)
-        self.assertAlmostEqual(sc.get_price(), 9.99)
-
-
-    #TODO: complete the test cases for the mutators
+    def test_setprice_typical(self):
+        """Tests the set_price() function on _chemical_t1 Instances
+        
+        Input :
+            _chemical_t1
+            new_price = 100.00
+        Output :
+            price = 100.00
+            
+        Input :
+            _chemical_t1
+            new_price = 150.00
+        Output :
+            price = 150.00
+        """
+        
+        chemical = self._chemical_t1
+        chemical.set_price(100.00)
+        self.assertAlmostEqual(100.00, chemical.get_price())
+        
+        chemical = self._chemical_t1
+        chemical.set_price(150.00)
+        self.assertAlmostEqual(150.00, chemical.get_price())
+        
+    def test_setprice_unusual(self):
+        """Tests the set_price() function on _chemical_u1 Instances
+        
+        Input :
+            _chemical_u1
+            new_price = 99.99
+        Output :
+            price = 99.99
+            
+        Input :
+            _chemical_u1
+            new_price = 100
+        Output :
+            price = 100
+        """
+        chemical = self._chemical_u1
+        chemical.set_price(99.99)
+        self.assertAlmostEqual(99.99 , chemical.get_price())
+        
+        chemical = self._chemical_u1
+        chemical.set_price(100)
+        self.assertAlmostEqual(100, chemical.get_price())
+        
+    def test_setprice_error(self):
+        """Tests the set_price() function on _chemical_t1
+        
+        Input :
+            _chemical_t1
+            new_price = "100"
+        Output :
+            TypeError
+            
+        Input :
+            _chemical_t1
+            new_price = 0
+        Output :
+            ValueError
+            
+        Input :
+            _chemical_t1
+            new_price = -100.00
+        Output :
+            ValueError
+        """
+        
+        chemical = self._chemical_t1
+        
+        with self.assertRaises(TypeError):
+            chemical.set_price("100")
+        
+        with self.assertRaises(ValueError):
+            chemical.set_price(0)
+            
+        with self.assertRaises(ValueError):
+            chemical.set_price(-100.00)
