@@ -8,7 +8,7 @@
 from collections.abc import Mapping
 
 class Chemical:
-    """ Chemical
+    """Chemical
     
     Represents a Chemical on a store listing, has a name, price and other relevant info about the chemical to purchase
     """
@@ -24,6 +24,11 @@ class Chemical:
             
         Optional Parameters :
             is_liquid (bool) = False -> Indicates if the Chemical is a Liquid or Solid, True = Liquid, False = Solid, This determines the Unit of the Amount being listed, True = Liter (L), False = Gram (g),  Default Value is False
+
+        Default / Automatic Parameters :
+            _molecular_weight (float) -> The Molecular Weight of the Chemical in grams / mole, calculated from the _atoms dictionary
+            _atom_number (int) -> The number of atoms present in the Chemical, this is the sum of all atoms present in the _atoms dictionary
+            _unit (str) -> The unit of measurement for the amount of the Chemical listed, can be in Grams (g) or Liters (L) is determined by _is_liquid
 
         Valid Unit Types :
             g = Gram
@@ -79,6 +84,10 @@ class Chemical:
         self._amount : float = amount
         self._atoms : dict[str, int] = atoms
         self._is_liquid : bool = is_liquid
+        
+        self._update_molecular_weight()
+        self._update_atom_number()
+        self._update_unit()
 
     def get_name(self) -> str:
         """get_name(self) -> str
@@ -113,35 +122,21 @@ class Chemical:
 
         Returns the Molecular Weight of the Chemical in Grams / Mole
         """
-        molecular_weights : dict[str, float] = { 'O' : 16.00, 'H' : 1.01, 'C' : 12.01, 'N' : 14.01 }
-        mw : float = 0.0
-        
-        for element in self._atoms.keys():
-            mw += molecular_weights[element] * self._atoms[element]
-        
-        return mw
+        return self._molecular_weight
     
     def get_atom_number(self) -> int:
         """get_atom_number(self) -> int
 
         Returns the number of atoms composing the Chemicals Structure
         """
-        atom_count = 0
-        
-        for element in self._atoms.keys():
-            atom_count += self._atoms[element]
-        
-        return atom_count
+        return self._atom_number
         
     def get_unit(self) -> str:
         """get_unit(self) -> str
 
         Returns the Unit Type the Chemical is stored in, based on the Value of _is_liquid. If it's True, the unit is "L" (Liters), if False, the unit is "g" (Grams)
         """
-        if (self._is_liquid):
-            return "L"
-        else:
-            return "g"
+        return self._unit
         
     def get_amount(self) -> float:
         """get_amount(self) -> float
@@ -217,6 +212,8 @@ class Chemical:
             raise TypeError("The new is_liquid state must be a boolean")
         
         self._is_liquid = is_liquid
+        
+        self._update_unit()
     
     def add_atoms(self, element : str, amount : int):
         """add_atoms(self, element : str, amount : int)
@@ -254,6 +251,9 @@ class Chemical:
             self._atoms[element] += amount
         else:
             self._atoms[element] = amount
+            
+        self._update_atom_number()
+        self._update_molecular_weight()
     
     def remove_atoms(self, element : str, amount : int):
         """Removes Atoms of a certain element from the Chemical Structure
@@ -297,3 +297,42 @@ class Chemical:
         for el in list(self._atoms.keys()):
             if (self._atoms[el] == 0):
                 self._atoms.pop(el)
+        
+        self._update_atom_number()
+        self._update_molecular_weight()
+
+    def _update_molecular_weight(self):
+        """_update_molecular_weight(self)
+        
+        Updates the Molecular Weight of the Chemical by recalculating the Value
+        """
+        molecular_weights : dict[str, float] = { 'O' : 16.00, 'H' : 1.01, 'C' : 12.01, 'N' : 14.01 }
+        mw : float = 0.0
+        
+        for element in self._atoms.keys():
+            mw += molecular_weights[element] * self._atoms[element]
+        
+        self._molecular_weight = mw
+        
+    def _update_atom_number(self):
+        """_update_atom_number(self)
+        
+        Updates the Atom Numbers of the Chemical by recalculating the Value
+        """
+        
+        atom_count = 0
+        
+        for element in self._atoms.keys():
+            atom_count += self._atoms[element]
+            
+        self._atom_number = atom_count
+        
+    def _update_unit(self):
+        """_update_unit(self)
+        
+        Updates the Unit of the Chemical by recalculating the Value
+        """
+        if (self._is_liquid):
+            self._unit = "L"
+        else:
+            self._unit = "g"
