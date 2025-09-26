@@ -422,12 +422,12 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
             atom_number = 2
         """
         chemical = self._chemical_t1
-        chemical.add_atoms('O', 1)
+        chemical.remove_atoms('O', 1)
         self.assertEqual(2, chemical.get_atom_number())
         self.assertDictEqual({ 'H' : 2 }, chemical.get_atoms())
         
         chemical = self._chemical_t2
-        chemical.add_atoms('o', 1)
+        chemical.remove_atoms('o', 1)
         self.assertEqual(2, chemical.get_atom_number())
         self.assertDictEqual({ 'H' : 2 }, chemical.get_atoms())
         
