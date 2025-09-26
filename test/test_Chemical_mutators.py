@@ -12,7 +12,6 @@ from sampleclass.Chemical import Chemical
 
 class TestSampleClassMutators(ChemicalBaseTestCase):
 
-
     def test_setname_typical(self):
         """Tests the Typical cases of set_name() on _chemical_t1 and _chemical_t3
         

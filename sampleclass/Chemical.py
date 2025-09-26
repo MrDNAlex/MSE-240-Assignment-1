@@ -172,7 +172,7 @@ class Chemical:
         """
         return float(self.get_price())/float(self.get_amount())
     
-    def set_name(self, name : str):
+    def set_name(self, new_name : str):
         """set_name(self, new_name : str)
 
         Sets the new name of the Chemical
@@ -180,8 +180,14 @@ class Chemical:
         Parameters :
             new_name (str) -> The new name of the Chemical, must be a valid non-empty string
         """
-        #TODO: Stub - this should be implemented *after* your tests
-        pass
+        
+        if (not isinstance(new_name, str)):
+            raise TypeError("The new Name must be a String!")
+        
+        if (new_name.strip().__len__() == 0):
+            raise ValueError("The new Name must not be whitespace or Empty")
+        
+        self._name = new_name
     
     def set_price(self, price : float):
         """set_price(self, new_price : float)
