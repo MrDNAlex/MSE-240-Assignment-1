@@ -262,3 +262,117 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
         
         with self.assertRaises(TypeError):
             chemical.set_is_liquid("True")
+            
+    def test_addatoms_typical(self):
+        """Tests the Typical cases of add_atoms() on _chemical_t1 and _chemical_t2
+        
+        Input :
+            _chemical_t1
+            element = 'H'
+            amount = 1
+        Output :
+            atoms = { 'H' : 3, 'O' : 1}
+            atom_number = 4
+            
+        Input :
+            _chemical_t2
+            element = 'O'
+            amount = 1
+        Output :
+            atoms = { 'H' : 2, 'O' : 2}
+            atom_number = 4
+        """    
+        chemical = self._chemical_t1
+        chemical.add_atoms('H', 1)
+        self.assertEqual(4, chemical.get_atom_number())
+        self.assertDictEqual({ 'H' : 3, 'O' : 1}, chemical.add_atoms)
+        
+        chemical = self._chemical_t2
+        chemical.add_atoms('O', 1)
+        self.assertEqual(4, chemical.get_atom_number())
+        self.assertDictEqual({ 'H' : 2, 'O' : 2}, chemical.add_atoms)
+        
+    def test_setamount_unusual(self):
+        """Tests the Unusual cases of set_amount() on _chemical_t1 and _chemical_t2
+        
+        Input :
+            _chemical_t1
+            element = 'C'
+            amount = 1
+        Output :
+            atoms = { 'H' : 2, 'O' : 1, 'C' : 1}
+            atom_number = 4
+            
+        Input :
+            _chemical_t2
+            element = 'c'
+            amount = 1
+        Output :
+            atoms = { 'H' : 2, 'O' : 1, 'C' : 1}
+            atom_number = 4
+        """
+        chemical = self._chemical_t1
+        chemical.add_atoms('C', 1)
+        self.assertEqual(4, chemical.get_atom_number())
+        self.assertDictEqual({ 'H' : 2, 'O' : 1, 'C' : 1}, chemical.add_atoms)
+        
+        chemical = self._chemical_t2
+        chemical.add_atoms('c', 1)
+        self.assertEqual(4, chemical.get_atom_number())
+        self.assertDictEqual({ 'H' : 2, 'O' : 1, 'C' : 1}, chemical.add_atoms)
+        
+    def test_setamount_error(self):
+        """Tests the Error cases of set_amount() on _chemical_t1
+        
+        Input :
+            _chemical_t1
+            element = 122
+            amount = 1
+        Output :
+            TypeError
+            
+        Input :
+            _chemical_t1
+            element = 'O'
+            amount = "1"
+        Output :
+            TypeError
+            
+        Input :
+            _chemical_t1
+            element = 'Cl'
+            amount = 1
+        Output :
+            ValueError
+            
+        Input :
+            _chemical_t1
+            element = 'O'
+            amount = -1
+        Output :
+            ValueError
+            
+        Input :
+            _chemical_t1
+            element = 'O'
+            amount = 0
+        Output :
+            ValueError
+        """
+        
+        chemical = self._chemical_t1
+        
+        with self.assertRaises(TypeError):
+            chemical.add_atoms(122, 1)
+            
+        with self.assertRaises(TypeError):
+            chemical.add_atoms('O', "1")
+        
+        with self.assertRaises(ValueError):
+            chemical.add_atoms('Cl', 1)
+            
+        with self.assertRaises(ValueError):
+            chemical.add_atoms('O', -1)
+            
+        with self.assertRaises(ValueError):
+            chemical.add_atoms('O', 0)
