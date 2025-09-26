@@ -214,7 +214,7 @@ class Chemical:
             """
         pass
     
-    def add_atom(self, element : str, amount : int):
+    def add_atoms(self, element : str, amount : int):
         """add_atoms(self, element : str, amount : int)
 
         Adds Atoms of a certain Element to the Chemicals Structure, the element must be specified by it's Atomic Symbol and the number of Atoms to add as Integer
@@ -231,7 +231,7 @@ class Chemical:
         """
         pass
     
-    def remove_atom(self, element : str, amount : int):
+    def remove_atoms(self, element : str, amount : int):
         """Removes Atoms of a certain element from the Chemical Structure
 
         Parameters :
