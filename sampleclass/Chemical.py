@@ -214,7 +214,14 @@ class Chemical:
         Parameters :
             new_amount (float) -> The new amount of the Chemical
         """
-        pass
+        
+        if (not isinstance(new_amount, (float, int))):
+            raise TypeError("The new Amount must be a number(float or int)")
+        
+        if (new_amount <= 0):
+            raise ValueError("The new Amount must be a positive number")
+        
+        self._amount = new_amount
     
     def set_is_liquid(self, is_liquid : bool):
         """set_is_liquid(self, is_liquid : bool)
