@@ -13,7 +13,7 @@ from sampleclass.Chemical import Chemical
 class TestSampleClassAccessors(ChemicalBaseTestCase):
 
     def test_getname_typical(self):
-        """Tests the get_name() function on _chemical_t1 and _chemical_t2
+        """Tests the Typical cases of get_name() on _chemical_t1 and _chemical_t2
         
         Input :
             _chemical_t1
@@ -32,7 +32,7 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         self.assertEqual("Ice", chemical.get_name())
         
     def test_getname_unusual(self):
-        """Tests the get_name() function on _chemical_u1 and _chemical_u5
+        """Tests the Unusual cases of get_name() on _chemical_u1 and _chemical_u5
         
         Input :
             _chemical_u3
@@ -51,7 +51,7 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         self.assertEqual("styrene", chemical.get_name())
     
     def test_getprice_typical(self):
-        """Tests the get_price() function on _chemical_t1 and _chemical_t2
+        """Tests the Typical cases of get_price() on _chemical_t1 and _chemical_t2
         
         Input :
             _chemical_t1
@@ -70,7 +70,7 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         self.assertAlmostEqual(100.00, chemical.get_price())
         
     def test_getprice_unusual(self):
-        """Tests the get_price() function on _chemical_u2 and _chemical_u3
+        """Tests the Unusual cases of get_price() on _chemical_u2 and _chemical_u3
         
         Input :
             _chemical_u2
@@ -89,7 +89,7 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         self.assertAlmostEqual(299.99, chemical.get_price())
         
     def test_getatoms_typical(self):
-        """Tests the get_atoms() function on _chemical_t1 and _chemical_t3
+        """Tests the Typical cases of get_atoms() on _chemical_t1 and _chemical_t3
         
         Input :
             _chemical_t1
@@ -108,7 +108,7 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         self.assertDictEqual({ 'C' : 8, 'H' : 8}, chemical.get_atoms())
         
     def test_getatoms_unusual(self):
-        """Tests the get_atoms() function on _chemical_u3
+        """Tests the Unusual cases of get_atoms() on _chemical_u3
         
         Input :
             _chemical_u3
@@ -119,7 +119,7 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         self.assertDictEqual({ 'C' : 3, 'H' : 6, 'O' : 2, 'N' : 1 }, chemical.get_atoms())
         
     def test_getisliquid_typical(self):
-        """Tests the get_is_liquid() function on _chemical_t1 and _chemical_t2
+        """Tests the Typical cases of get_is_liquid() on _chemical_t1 and _chemical_t2
         
         Input :
             _chemical_t1
@@ -138,7 +138,7 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         self.assertFalse(chemical.get_is_liquid())
     
     def test_getmolecularweight_typical(self):
-        """Tests the get_molecular_weight() function on _chemical_t1 and _chemical_t3
+        """Tests the Typical cases of get_molecular_weight() on _chemical_t1 and _chemical_t3
         
         Input :
             _chemical_t1
@@ -157,7 +157,7 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         self.assertAlmostEqual(104.16, chemical.get_molecular_weight())
         
     def test_getmolecularweight_unusual(self):
-        """Tests the get_molecular_weight() function on _chemical_u3
+        """Tests the Unusual cases of get_molecular_weight() on _chemical_u3
         
         Input :
             _chemical_u3
@@ -168,7 +168,7 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         self.assertAlmostEqual(88.1, chemical.get_molecular_weight())
         
     def test_getatomnumber_typical(self):
-        """Tests the get_atom_number() function on _chemical_t1 and _chemical_t3
+        """Tests the Typical cases of get_atom_number() on _chemical_t1 and _chemical_t3
         
         Input :
             _chemical_t1
@@ -187,7 +187,7 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         self.assertEqual(16, chemical.get_atom_number())
         
     def test_getatomnumber_unusual(self):
-        """Tests the get_atom_number() function on _chemical_u3
+        """Tests the Unusual cases of get_atom_number() on _chemical_u3
         
         Input :
             _chemical_u3
@@ -198,7 +198,7 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         self.assertEqual(12, chemical.get_atom_number())
         
     def test_getunit_typical(self):
-        """Tests the get_unit() function on _chemical_t1 and _chemical_t2
+        """Tests the Typical cases of get_unit() on _chemical_t1 and _chemical_t2
         
         Input :
             _chemical_t1
@@ -217,7 +217,7 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         self.assertAlmostEqual("g", chemical.get_unit())
         
     def test_getamount_typical(self):
-        """Tests the get_amount() function on _chemical_t1 and _chemical_t2
+        """Tests the Typical cases of get_amount() on _chemical_t1 and _chemical_t2
         
         Input :
             _chemical_t1
@@ -236,7 +236,7 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         self.assertAlmostEqual(100, chemical.get_amount())
         
     def test_getamount_unusual(self):
-        """Tests the get_atom_number() function on _chemical_u4
+        """Tests the Unusual cases of get_atom_number() on _chemical_u4
         
         Input :
             _chemical_u4
@@ -247,7 +247,7 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         self.assertAlmostEqual(1.5, chemical.get_amount())
         
     def test_getunitprice_typical(self):
-        """Tests the get_unit_price() function on _chemical_t1 and _chemical_t3
+        """Tests the Typical cases of get_unit_price() on _chemical_t1 and _chemical_t3
         
         Input :
             _chemical_t1
@@ -266,7 +266,7 @@ class TestSampleClassAccessors(ChemicalBaseTestCase):
         self.assertAlmostEqual(0.5, chemical.get_unit_price())
         
     def test_getunitprice_unusual(self):
-        """Tests the get_unit_price() function on _chemical_u3
+        """Tests the Unusual cases of get_unit_price() on _chemical_u3
         
         Input :
             _chemical_u3
