@@ -6,6 +6,7 @@
 #
 
 from collections.abc import Mapping
+import sys
 
 class Chemical:
     """Chemical
@@ -166,7 +167,7 @@ class Chemical:
         if (new_name.strip().__len__() == 0):
             raise ValueError("The new Name must not be Whitespace or Empty")
         
-        self._name = new_name
+        self._name : str = new_name
     
     def set_price(self, new_price : float):
         """set_price(self, new_price : float)
@@ -182,7 +183,7 @@ class Chemical:
         if (new_price <= 0):
             raise ValueError("The new Price must be a positive number")
         
-        self._price = new_price
+        self._price : float | int = new_price
     
     def set_amount(self, new_amount : float):
         """set_amount(self, new_amount : float)
@@ -198,7 +199,7 @@ class Chemical:
         if (new_amount <= 0):
             raise ValueError("The new Amount must be a positive number")
         
-        self._amount = new_amount
+        self._amount : float | int = new_amount
     
     def set_is_liquid(self, is_liquid : bool):
         """set_is_liquid(self, is_liquid : bool)
@@ -211,7 +212,7 @@ class Chemical:
         if (not isinstance(is_liquid, bool)):
             raise TypeError("The new is_liquid state must be a boolean")
         
-        self._is_liquid = is_liquid
+        self._is_liquid : bool = is_liquid
         
         self._update_unit()
     
@@ -237,8 +238,8 @@ class Chemical:
         if (not isinstance(amount, int)):
             raise TypeError("The Amount must be a Integer")
         
-        valid_elements = ["C", "O", "H", "N"]
-        element = element.upper()
+        valid_elements : list[str] = ["C", "O", "H", "N"]
+        element : str = element.upper()
         
         # Value Range Checks
         if (element not in valid_elements):
@@ -275,8 +276,8 @@ class Chemical:
         if (not isinstance(amount, int)):
             raise TypeError("The Amount must be a Integer")
         
-        valid_elements = ["C", "O", "H", "N"]
-        element = element.upper()
+        valid_elements : list[str] = ["C", "O", "H", "N"]
+        element : str = element.upper()
         
         # Value Range Checks
         if (element not in valid_elements):
@@ -312,7 +313,7 @@ class Chemical:
         for element in self._atoms.keys():
             mw += molecular_weights[element] * self._atoms[element]
         
-        self._molecular_weight = mw
+        self._molecular_weight : float = mw
         
     def _update_atom_number(self):
         """_update_atom_number(self)
@@ -320,12 +321,12 @@ class Chemical:
         Updates the Atom Numbers of the Chemical by recalculating the Value
         """
         
-        atom_count = 0
+        atom_count : int = 0
         
         for element in self._atoms.keys():
             atom_count += self._atoms[element]
             
-        self._atom_number = atom_count
+        self._atom_number : int = atom_count
         
     def _update_unit(self):
         """_update_unit(self)
@@ -333,6 +334,23 @@ class Chemical:
         Updates the Unit of the Chemical by recalculating the Value
         """
         if (self._is_liquid):
-            self._unit = "L"
+            self._unit : str = "L"
         else:
-            self._unit = "g"
+            self._unit : str = "g"
+            
+    def __sizeof__(self) -> int:
+        """__sizeof__(self)
+        
+        Returns the size of the Instance by summing up the size of each Field belonging to it
+        """
+        size:int  = 0
+                
+        size += sys.getsizeof(self._name)
+        size += sys.getsizeof(self._price)
+        size += sys.getsizeof(self._amount)
+        size += sys.getsizeof(self._atoms)
+        size += sys.getsizeof(self._atom_number)
+        size += sys.getsizeof(self._molecular_weight)
+        size += sys.getsizeof(self._unit)
+        
+        return size
