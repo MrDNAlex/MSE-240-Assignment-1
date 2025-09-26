@@ -185,11 +185,11 @@ class Chemical:
             raise TypeError("The new Name must be a String!")
         
         if (new_name.strip().__len__() == 0):
-            raise ValueError("The new Name must not be whitespace or Empty")
+            raise ValueError("The new Name must not be Whitespace or Empty")
         
         self._name = new_name
     
-    def set_price(self, price : float):
+    def set_price(self, new_price : float):
         """set_price(self, new_price : float)
 
         Sets the Price of the Chemical
@@ -197,8 +197,14 @@ class Chemical:
         Parameters :
             new_price (float) -> The new price of the Chemical, must be a positive number
         """
-        #TODO: Stub - this should be implemented *after* your tests
-        pass
+        
+        if (not isinstance(new_price, (float, int))):
+            raise TypeError("The new Price must be a number(float or int)")
+        
+        if (new_price <= 0):
+            raise ValueError("The new Price must be a positive number")
+        
+        self._price = new_price
     
     def set_amount(self, new_amount : float):
         """set_amount(self, new_amount : float)
