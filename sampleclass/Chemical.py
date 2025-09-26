@@ -180,7 +180,6 @@ class Chemical:
         Parameters :
             new_name (str) -> The new name of the Chemical, must be a valid non-empty string
         """
-        
         if (not isinstance(new_name, str)):
             raise TypeError("The new Name must be a String!")
         
@@ -197,7 +196,6 @@ class Chemical:
         Parameters :
             new_price (float) -> The new price of the Chemical, must be a positive number
         """
-        
         if (not isinstance(new_price, (float, int))):
             raise TypeError("The new Price must be a number(float or int)")
         
@@ -214,7 +212,6 @@ class Chemical:
         Parameters :
             new_amount (float) -> The new amount of the Chemical
         """
-        
         if (not isinstance(new_amount, (float, int))):
             raise TypeError("The new Amount must be a number(float or int)")
         
@@ -231,7 +228,6 @@ class Chemical:
         Parameters :
             is_liquid (bool) -> The new state of the _is_liquid variable, determines if the Chemical, True = Liquid, False = Solid. The Unit of amount is modified aswell True = Liters (L), False = Grams (g)
         """
-        
         if (not isinstance(is_liquid, bool)):
             raise TypeError("The new is_liquid state must be a boolean")
         
@@ -252,7 +248,7 @@ class Chemical:
             Nitrogen = 'N'
             Hydrogen = 'H'
         """
-        
+        # Type Checks
         if (not isinstance(element, str)):
             raise TypeError("The Element must be a String")
         
@@ -260,14 +256,14 @@ class Chemical:
             raise TypeError("The Amount must be a Integer")
         
         valid_elements = ["C", "O", "H", "N"]
+        element = element.upper()
         
-        if (element.upper() not in valid_elements):
+        # Value Range Checks
+        if (element not in valid_elements):
             raise ValueError(f"The element {element} cannot be used in the Chemical class, it must be one of O, H, C, N")
         
         if (amount <= 0):
             raise ValueError("The Amount being added must be positive")
-        
-        element = element.upper()
         
         if (element in self._atoms):
             self._atoms[element] += amount
@@ -287,5 +283,32 @@ class Chemical:
             Nitrogen = 'N'
             Hydrogen = 'H'
         """
-        pass
-    
+        # Type Checks
+        if (not isinstance(element, str)):
+            raise TypeError("The Element must be a String")
+        
+        if (not isinstance(amount, int)):
+            raise TypeError("The Amount must be a Integer")
+        
+        valid_elements = ["C", "O", "H", "N"]
+        element = element.upper()
+        
+        # Value Range Checks
+        if (element not in valid_elements):
+            raise ValueError(f"The element {element} cannot be used in the Chemical class, it must be one of O, H, C, N")
+        
+        if (amount <= 0):
+            raise ValueError("The Amount being added must be positive")
+        
+        if (element not in self._atoms):
+            raise ValueError(f"There are no Elements : {element} to remove in the Chemical")
+            
+        if (self._atoms[element] - amount < 0):
+            raise ValueError(f"You cannot remove more than {self._atoms[element]} from the Chemical")
+        
+        self._atoms[element] -= amount
+        
+        # Wrap in List to create a "Clone" of the list so that we can modify the dictionary
+        for el in list(self._atoms.keys()):
+            if (self._atoms[el] == 0):
+                self._atoms.pop(el)
