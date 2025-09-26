@@ -230,8 +230,12 @@ class Chemical:
 
         Parameters :
             is_liquid (bool) -> The new state of the _is_liquid variable, determines if the Chemical, True = Liquid, False = Solid. The Unit of amount is modified aswell True = Liters (L), False = Grams (g)
-            """
-        pass
+        """
+        
+        if (not isinstance(is_liquid, bool)):
+            raise TypeError("The new is_liquid state must be a boolean")
+        
+        self._is_liquid = is_liquid
     
     def add_atoms(self, element : str, amount : int):
         """add_atoms(self, element : str, amount : int)
