@@ -339,6 +339,13 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
             
         Input :
             _chemical_t1
+            element = 'O'
+            amount = 1.1
+        Output :
+            TypeError
+            
+        Input :
+            _chemical_t1
             element = 'Cl'
             amount = 1
         Output :
@@ -366,6 +373,9 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
             
         with self.assertRaises(TypeError):
             chemical.add_atoms('O', "1")
+            
+        with self.assertRaises(TypeError):
+            chemical.add_atoms('O', 1.1)
         
         with self.assertRaises(ValueError):
             chemical.add_atoms('Cl', 1)
@@ -440,6 +450,13 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
             
         Input :
             _chemical_t1
+            element = 'C'
+            amount = 1.1
+        Output :
+            TypeError
+            
+        Input :
+            _chemical_t1
             element = 'Cl'
             amount = 1
         Output :
@@ -481,6 +498,9 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
             
         with self.assertRaises(TypeError):
             chemical.remove_atoms('C', "1")
+            
+        with self.assertRaises(TypeError):
+            chemical.remove_atoms('C', 1.1)
         
         with self.assertRaises(ValueError):
             chemical.remove_atoms('Cl', 1)
