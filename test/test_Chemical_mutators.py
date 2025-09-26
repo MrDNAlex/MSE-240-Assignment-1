@@ -85,7 +85,7 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
 
 
     def test_setprice_typical(self):
-        """Tests the set_price() function on _chemical_t1 Instances
+        """Tests the Typical cases of set_price() on _chemical_t1
         
         Input :
             _chemical_t1
@@ -109,7 +109,7 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
         self.assertAlmostEqual(150.00, chemical.get_price())
         
     def test_setprice_unusual(self):
-        """Tests the set_price() function on _chemical_u1 Instances
+        """Tests the Unusual cases of set_price() on _chemical_u1 
         
         Input :
             _chemical_u1
@@ -132,7 +132,7 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
         self.assertAlmostEqual(100, chemical.get_price())
         
     def test_setprice_error(self):
-        """Tests the set_price() function on _chemical_t1
+        """Tests the Error cases of set_price() on _chemical_t1
         
         Input :
             _chemical_t1
