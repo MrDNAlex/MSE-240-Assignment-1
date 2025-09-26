@@ -242,10 +242,12 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
         chemical = self._chemical_t1
         chemical.set_is_liquid(False)
         self.assertFalse(chemical.get_is_liquid())
+        self.assertEqual("g", chemical.get_unit())
         
         chemical = self._chemical_t1
         chemical.set_is_liquid(True)
         self.assertTrue(chemical.get_is_liquid())
+        self.assertEqual("L", chemical.get_unit())
     
     def test_setisliquid_error(self):
         """Tests the Error cases of set_is_liquid() on _chemical_t1
