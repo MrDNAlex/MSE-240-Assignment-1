@@ -163,3 +163,63 @@ class TestSampleClassMutators(ChemicalBaseTestCase):
             
         with self.assertRaises(ValueError):
             chemical.set_price(-100.00)
+
+    def test_setamount_typical(self):
+        """Tests the Typical cases of set_amount() on _chemical_t1
+        
+        Input :
+            _chemical_t1
+            new_amount = 10
+        Output :
+            amount = 10
+        """
+        
+        chemical = self._chemical_t1
+        chemical.set_amount(10)
+        self.assertEqual(10, chemical.get_amount())
+        
+    def test_setamount_unusual(self):
+        """Tests the Unusual cases of set_amount() on _chemical_t1 
+        
+        Input :
+            _chemical_t1
+            new_amount = 99.99
+        Output :
+            amount = 99.99
+        """
+        chemical = self._chemical_u1
+        chemical.set_amount(10.5)
+        self.assertAlmostEqual(10.5 , chemical.get_amount())
+        
+    def test_setamount_error(self):
+        """Tests the Error cases of set_amount() on _chemical_t1
+        
+        Input :
+            _chemical_t1
+            new_amount = "100"
+        Output :
+            TypeError
+            
+        Input :
+            _chemical_t1
+            new_amount = 0
+        Output :
+            ValueError
+            
+        Input :
+            _chemical_t1
+            new_amount = -100.00
+        Output :
+            ValueError
+        """
+        
+        chemical = self._chemical_t1
+        
+        with self.assertRaises(TypeError):
+            chemical.set_amount("10")
+        
+        with self.assertRaises(ValueError):
+            chemical.set_amount(0)
+            
+        with self.assertRaises(ValueError):
+            chemical.set_amount(-1)
