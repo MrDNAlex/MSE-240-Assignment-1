@@ -1,3 +1,11 @@
+# test_size
+#
+# Author: Alexandre Dufresne-Nappert
+# Email: a3dufres@uwaterloo.ca
+# Student ID: 20948586
+#
+# Tests out the sizes of Class instances by directly measuring them through Empirical Methods
+
 import os, sys
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 from sampleclass.Chemical import Chemical

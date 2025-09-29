@@ -4,6 +4,7 @@
 # Email: a3dufres@uwaterloo.ca
 # Student ID: 20948586
 #
+# Definition of the Chemical Class and it's implementation
 
 from collections.abc import Mapping
 import sys
