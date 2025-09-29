@@ -2,7 +2,9 @@
 # A1-template
 
 Name: Alexandre Dufresne-Nappert
+
 Email: a3dufres@uwaterloo.ca
+
 Student number: 20948586
 
 # Class Description
@@ -11,48 +13,36 @@ For this assignment, I will design a Class that represents a `Chemical` that cou
 
 
 ## Attributes
-----
 ### Fields
----
 The fields / variables that belong to the Chemicals Class, is organized by `Name : ReturnType | Description`
 #### `_name` : Str
-----
 The name of the listed Chemical
 
 #### `_price` : Float
-----
 The price of the listed Chemical
 
 #### `_is_liquid` : Bool
-----
 Indicates if the Chemical is a Liquid or Solid, True : Liquid, False : Solid
 
 #### `_atoms` : Dict(Str, Int)
-----
 The Atoms comprising the Chemical, stores the Chemicals Atomic Symbol as the key and the number of atoms as the value
 
 #### `_molecular_weight` : Float
-----
 The Molecular Weight of the Chemical in grams / mole, calculated from the _atoms dictionary
 
 #### `_atom_number` : Int
-----
 The number of atoms present in the Chemical, this is the sum of all atoms present in the _atoms dictionary
 
 #### `_unit` : Str
-----
 The unit of measurement for the amount of the Chemical listed, can be a denomination of Grams or Liters
 
 #### `_amount` : Float
------
 The amount of the unit of Chemical that is listed, is the value associated with the unit
 
 ### Methods
------
 The methods associated with the Chemicals Class, is organized by `Name(Parameters) : ReturnType | Description`
 
 #### `__init__(self, name : str, price : float, unit : str, amount : float, atoms : dict[str, int], is_liquid : bool = False)` : Chemical
------
 ```
 Creates a new instance of a Chemical for a listing on the Store
 
@@ -82,7 +72,6 @@ Valid Elements :
 ```
 
 #### `get_name(self)` : Str
-----
 ```
 get_name(self) -> str
 
@@ -90,7 +79,6 @@ Returns the name of the Chemical
 ```
 
 #### `get_price(self)` : Float
-----
 ```
 get_price(self) -> float
 
@@ -98,7 +86,6 @@ Returns the price of the Chemical
 ```
 
 #### `get_atoms(self)` : Dict(Str, Int)
-----
 ```
 get_atoms(self) -> dict[str, int]
 
@@ -106,7 +93,6 @@ Returns the Dictionary of Atoms comprising the Chemical
 ```
 
 #### `get_is_liquid(self)` : Bool
-----
 ```
 get_is_liquid(self) -> bool
 
@@ -114,7 +100,6 @@ Returns the Chemicals state of matter if it's Liquid or Solid, True = Liquid, Fa
 ```
 
 #### `get_molecular_weight(self)` : Float
-----
 ```
 get_molecular_weight(self) -> float
 
@@ -122,7 +107,6 @@ Returns the Molecular Weight of the Chemical in Grams / Mole
 ```
 
 #### `get_atom_number(self)` : Int
-----
 ```
 get_atom_number(self) -> int
 
@@ -130,7 +114,6 @@ Returns the number of atoms composing the Chemicals Structure
 ```
 
 #### `get_unit(self)` : Str
-----
 ```
 get_unit(self) -> str
 
@@ -138,7 +121,6 @@ Returns the Unit Type the Chemical is stored in, based on the Value of _is_liqui
 ```
 
 #### `get_amount(self)` : Float
-----
 ```
 get_amount(self) -> float
 
@@ -146,7 +128,6 @@ Returns the amount of Chemical that can be bought
 ```
 
 #### `get_unit_price(self)` : Float
-----
 ```
 get_unit_price(self) -> float
 
@@ -154,7 +135,6 @@ Returns the Unit Price of the Chemical, this is the Price of the Chemical per Am
 ```
 
 #### `set_name(self, new_name : Str)` : None
-----
 ```
 set_name(self, new_name : str)
 
@@ -165,7 +145,6 @@ Parameters :
 ```
 
 #### `set_price(self, new_price : Float)` : None
-----
 ```
 set_price(self, new_price : float)
 
@@ -176,7 +155,6 @@ Parameters :
 ```
 
 #### `set_amount(self, new_amount : float)` : None
-----
 ```
 set_amount(self, new_amount : float)
 
@@ -187,7 +165,6 @@ Parameters :
 ```
 
 #### `set_is_liquid(self, is_liquid : bool)` : None
-----
 ```
 set_is_liquid(self, is_liquid : bool)
 
@@ -198,7 +175,6 @@ Parameters :
 ```
 
 #### `add_atoms(self, element : Str, amount : Int)` : None
-----
 ```
 add_atoms(self, element : str, amount : int)
 
@@ -216,7 +192,6 @@ Valid Elements :
 ```
 
 #### `remove_atoms(self, element : Str, amount : Int)` : None
-----
 ```
 remove_atoms(self, element : str, amount : int)
 
@@ -234,7 +209,6 @@ Valid Elements :
 ```
 
 ## UML Diagram
-----
 ```mermaid
 classDiagram
 	class Chemical {
