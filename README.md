@@ -234,8 +234,8 @@ classDiagram
 		set_price(self, new_price : Float) 
 		set_amount(self, new_amount : Float)
 		set_is_liquid(self, is_liquid : Bool)
-		add_atom(self, atom : Str)
-		remove_atom(self, index : Int)
+		add_atom(self, element : Str, amount : Int)
+		remove_atom(self, element : Str, amount : Int)
 }
 ```
 
